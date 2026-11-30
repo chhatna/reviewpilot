@@ -1,12 +1,13 @@
 import { describe, it, expect, afterAll, beforeAll } from "vitest";
-import { buildServer } from "../src/server.js";
 import type { FastifyInstance } from "fastify";
+import { buildServer } from "../src/server.js";
+import { makeContext } from "./support.js";
 
 describe("health endpoint", () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
-    app = buildServer();
+    app = buildServer(makeContext().ctx);
     await app.ready();
   });
 
