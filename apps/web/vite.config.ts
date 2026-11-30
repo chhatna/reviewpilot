@@ -12,5 +12,7 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
+    // Recharts (d3) is a large but single vendor chunk; this is expected.
+    chunkSizeWarningLimit: 900,
   },
 });
