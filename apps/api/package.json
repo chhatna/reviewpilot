@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "review": "node --import tsx src/cli/review.ts",
-    "seed": "node --import tsx src/cli/seed.ts"
+    "seed": "node --import tsx src/cli/seed.ts",
+    "demo": "node --import tsx src/cli/demo.ts"
   },
   "dependencies": {
     "@fastify/static": "^8.0.3",

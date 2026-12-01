@@ -15,8 +15,9 @@ export const BUILTIN_RULES: readonly Rule[] = [
       "A credential-like value is assigned from a string literal. Values in source control are visible to everyone with repository access and are hard to rotate.",
     suggestion:
       "Read the value from configuration (an environment variable or your secrets manager) and rotate the committed value.",
+    // `\w*?` admits identifier prefixes so camelCase/snake_case names (stripeSecret, db_password) match.
     pattern:
-      /\b(password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret)\b["']?\s*[:=]\s*["'][^"'\s]{8,}["']/i,
+      /\b\w*?(password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token)\b["']?\s*[:=]\s*["'][^"'\s]{8,}["']/i,
     ignoreLine: /(example|placeholder|changeme|dummy|your[_-]|<[^>]+>|\*{3,})/i,
     skipPaths: TEST_FILES,
   },

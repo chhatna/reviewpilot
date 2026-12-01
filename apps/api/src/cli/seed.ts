@@ -35,7 +35,7 @@ const SEEDS: Seed[] = [
         additions: 4,
         deletions: 0,
         patch: patch([
-          `const secret = "sk_live_51H8xk2eZvKYlo2C";`,
+          `const secret = "s3cr3t-demo-value-0001";`,
           `const r = eval(payload.expr);`,
           `const url = "http://payments.internal/charge";`,
           `console.log("received", payload);`,

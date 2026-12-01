@@ -55,6 +55,13 @@ describe("built-in rules", () => {
     });
   }
 
+  it("flags credentials in camelCase and snake_case identifiers", () => {
+    expect(ruleIds("src/a.ts", [`const stripeSecret = "s3cr3t-demo-0001";`])).toContain("RP-CONFIG-001");
+    expect(ruleIds("src/a.ts", [`db_password: "s3cr3t-demo-0001",`])).toContain("RP-CONFIG-001");
+    // A keyword that is only a prefix of a longer word is not a credential name.
+    expect(ruleIds("src/a.ts", [`const secretsManager = "aws-secrets-manager";`])).not.toContain("RP-CONFIG-001");
+  });
+
   it("skips placeholder credentials", () => {
     expect(ruleIds("src/a.ts", [`const apiKey = "your-api-key-here";`])).not.toContain("RP-CONFIG-001");
   });
